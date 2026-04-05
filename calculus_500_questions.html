@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>500 Calculus Problems — Maxima, Minima, Related Rates & Optimization</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=JetBrains+Mono:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --card: #131627;
+    --card2: #1a1e35;
+    --accent: #f5c842;
+    --accent2: #42c8f5;
+    --accent3: #f54278;
+    --text: #e8eaf2;
+    --muted: #7a7f9a;
+    --border: #252a45;
+    --green: #42f59e;
+    --tag1: #2a1f5e;
+    --tag2: #1f3d5e;
+    --tag3: #5e1f35;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d0f1a 0%, #1a1e35 60%, #0f1520 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 40px 40px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 40px rgba(245,200,66,0.08);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .logo-block h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .logo-block p {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .stats-bar {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+    flex-wrap: wrap;
+  }
+  .stat-pill {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-pill span { color: var(--accent); font-weight: 700; font-size: 1rem; }
+
+  /* CONTROLS */
+  .controls {
+    max-width: 1400px;
+    margin: 28px auto 0;
+    padding: 0 40px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-box {
+    flex: 1;
+    min-width: 200px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 18px;
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .filter-btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(245,200,66,0.07); }
+  .filter-btn.cat-rr.active { border-color: var(--accent2); color: var(--accent2); background: rgba(66,200,245,0.07); }
+  .filter-btn.cat-opt.active { border-color: var(--green); color: var(--green); background: rgba(66,245,158,0.07); }
+
+  /* PROGRESS */
+  .progress-section {
+    max-width: 1400px;
+    margin: 20px auto 0;
+    padding: 0 40px;
+  }
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 50px;
+    height: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 50px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* GRID */
+  .grid {
+    max-width: 1400px;
+    margin: 28px auto 60px;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); border-color: #353a5e; }
+  .card.solved { border-color: var(--green) !important; }
+  .card.solved::before {
+    content: '✓';
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    color: var(--green);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    min-width: 40px;
+  }
+  .cat-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .badge-mm { background: var(--tag1); color: var(--accent); border: 1px solid rgba(245,200,66,0.3); }
+  .badge-rr { background: var(--tag2); color: var(--accent2); border: 1px solid rgba(66,200,245,0.3); }
+  .badge-opt { background: rgba(66,245,158,0.1); color: var(--green); border: 1px solid rgba(66,245,158,0.3); }
+  .diff-dot {
+    margin-left: auto;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+  .diff-easy { background: var(--green); }
+  .diff-medium { background: var(--accent); }
+  .diff-hard { background: var(--accent3); }
+
+  .card-body { padding: 14px 18px; }
+  .q-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .find-tag {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .find-tag strong { color: var(--accent); font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; }
+
+  .expand-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .expand-btn:hover { background: var(--card2); color: var(--text); }
+  .expand-btn .arr { transition: transform 0.25s; display: inline-block; }
+  .expand-btn.open .arr { transform: rotate(180deg); }
+
+  /* SOLUTION PANEL */
+  .solution-panel {
+    display: none;
+    background: var(--card2);
+    border-top: 1px solid var(--border);
+    padding: 18px 18px 16px;
+    animation: fadeIn 0.25s ease;
+  }
+  .solution-panel.open { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: none; } }
+  .sol-section { margin-bottom: 14px; }
+  .sol-section h4 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .formula-box {
+    background: #0d0f1a;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+    line-height: 1.6;
+  }
+  .formula-box.rr { border-left-color: var(--accent2); color: var(--accent2); }
+  .formula-box.opt { border-left-color: var(--green); color: var(--green); }
+  .steps { counter-reset: step; list-style: none; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: #c5c8dc;
+  }
+  .steps li::before {
+    content: counter(step);
+    min-width: 22px; height: 22px;
+    background: var(--tag1);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .steps.rr li::before { background: var(--tag2); color: var(--accent2); }
+  .steps.opt li::before { background: rgba(66,245,158,0.1); color: var(--green); }
+  .answer-box {
+    background: rgba(66,245,158,0.07);
+    border: 1px solid rgba(66,245,158,0.25);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--green);
+  }
+  .illustration {
+    background: #0a0c16;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+  svg.diag { max-width: 100%; }
+
+  .mark-btn {
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .mark-btn:hover { border-color: var(--green); color: var(--green); }
+  .card.solved .mark-btn { border-color: var(--green); color: var(--green); background: rgba(66,245,158,0.07); }
+
+  /* No results */
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+    grid-column: 1/-1;
+  }
+  .no-results h3 { font-size: 1.5rem; margin-bottom: 10px; font-family: 'Playfair Display', serif; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 700px) {
+    header { padding: 20px; }
+    .controls, .progress-section, .grid { padding: 0 14px; }
+    .logo-block h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <h1>∂ Calculus 500</h1>
+      <p>Maxima &amp; Minima · Related Rates · Optimization</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">Total <span id="totalCount">500</span></div>
+      <div class="stat-pill">Showing <span id="showCount">500</span></div>
+      <div class="stat-pill">Solved <span id="solvedCount">0</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <input class="search-box" type="text" id="searchBox" placeholder="🔍  Search problems…" oninput="filterCards()">
+  <button class="filter-btn active" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn cat-mm" onclick="setFilter('mm',this)">Maxima &amp; Minima</button>
+  <button class="filter-btn cat-rr" onclick="setFilter('rr',this)">Related Rates</button>
+  <button class="filter-btn cat-opt" onclick="setFilter('opt',this)">Optimization</button>
+  <button class="filter-btn" onclick="setFilter('easy',this)">Easy</button>
+  <button class="filter-btn" onclick="setFilter('medium',this)">Medium</button>
+  <button class="filter-btn" onclick="setFilter('hard',this)">Hard</button>
+</div>
+
+<div class="progress-section">
+  <div class="progress-label">
+    <span>PROGRESS</span>
+    <span id="progressText">0 / 500 solved</span>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+</div>
+
+<div class="grid" id="grid">
+  <div class="no-results" id="noResults">
+    <h3>No problems found</h3>
+    <p>Try a different search or filter.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+// ══════════════════════════════════════════════════════════════
+// ALL DATA + LOGIC wrapped in IIFE so no global scope conflicts
+// Interactive functions are explicitly assigned to window.*
+// ══════════════════════════════════════════════════════════════
+
+var problems = [];
+var solved = {};
+var currentFilter = 'all';
+
+try { solved = JSON.parse(localStorage.getItem('calcSolved') || '{}'); } catch(e){ solved = {}; }
+
+function addProblem(id, cat, diff, q, finding, formula, steps, answer, illustration) {
+  problems.push({id:id, cat:cat, diff:diff, q:q, finding:finding, formula:formula, steps:steps, answer:answer, illustration:illustration||null});
+}
+
+function mm(id,q,finding,formula,steps,answer,illustration){
+  var diff = id<=60?'easy':id<=130?'medium':'hard';
+  addProblem(id,'mm',diff,q,finding,formula,steps,answer,illustration);
+}
+function rr(id,q,finding,formula,steps,answer,illustration){
+  var diff = id<=230?'easy':id<=310?'medium':'hard';
+  addProblem(id,'rr',diff,q,finding,formula,steps,answer,illustration);
+}
+function opt(id,q,finding,formula,steps,answer,illustration){
+  var diff = id<=390?'easy':id<=450?'medium':'hard';
+  addProblem(id,'opt',diff,q,finding,formula,steps,answer,illustration);
+}
+
+// ════ MAXIMA & MINIMA 1-50 ════
+mm(1,"Find the local maxima and minima of f(x) = x^3 - 3x + 2.","Local max and min values","f'(x) = 0 and f''(x) test",["f'(x) = 3x^2 - 3","Set f'(x)=0: x = +/-1","f''(1)=6>0 local min; f''(-1)=-6<0 local max","f(1)=0, f(-1)=4"],"Local max at (-1,4); Local min at (1,0)",null);
+mm(2,"Find the critical points of f(x) = x^4 - 8x^2.","Critical points","f'(x) = 0",["f'(x) = 4x^3 - 16x = 4x(x^2-4)","x = 0, +/-2","f(0)=0, f(2)=-16, f(-2)=-16"],"Critical points: x = 0, 2, -2",null);
+mm(3,"Find the absolute maximum of f(x) = -x^2 + 4x on [0,5].","Absolute maximum","Closed interval method",["f'(x) = -2x+4=0 -> x=2","f(0)=0, f(2)=4, f(5)=-5","Largest is f(2)=4"],"Absolute max = 4 at x=2",null);
+mm(4,"Find the minimum value of f(x) = x^2 - 6x + 11.","Minimum value","f'(x)=0",["f'(x)=2x-6=0 -> x=3","f''=2>0 minimum","f(3)=2"],"Minimum = 2 at x=3",null);
+mm(5,"Where is f(x)=sin x maximum on [0,2pi]?","Maximum on [0,2pi]","f'(x)=cos x=0",["cos x=0 -> x=pi/2 or 3pi/2","f(pi/2)=1 (max), f(3pi/2)=-1","Endpoints f(0)=0,f(2pi)=0"],"Maximum = 1 at x=pi/2",null);
+mm(6,"Find critical points of f(x)=x^5-5x^3.","Critical points","f'(x)=0",["f'=5x^4-15x^2=5x^2(x^2-3)","x=0, x=+/-sqrt(3)","f''= 20x^3-30x; classify each"],"Critical pts: x=0, +/-sqrt(3)",null);
+mm(7,"Absolute min/max of f(x)=x^3-3x on [-2,2].","Absolute extrema","Closed interval method",["f'=3x^2-3=0 -> x=+/-1","f(-2)=-2, f(-1)=2, f(1)=-2, f(2)=2","Max=2, Min=-2"],"Abs max=2; Abs min=-2",null);
+mm(8,"Find the maximum of f(x)=-2x^2+8x-5.","Maximum","Vertex x=-b/2a",["x=-8/(2*(-2))=2","f(2)=-8+16-5=3","a<0 confirms max"],"Maximum = 3 at x=2",null);
+mm(9,"Find inflection points of f(x)=x^3-6x^2+9x.","Inflection points","f''(x)=0",["f'=3x^2-12x+9","f''=6x-12=0 -> x=2","Sign change in f'' at x=2"],"Inflection at x=2, f(2)=2",null);
+mm(10,"Find max of f(x)=3x-x^3 for x>0.","Maximum","f'(x)=0",["f'=3-3x^2=0 -> x=1","f''=-6x; f''(1)=-6<0 max","f(1)=2"],"Maximum = 2 at x=1",null);
+mm(11,"Find local min of f(x)=x^4-4x^3.","Local minimum","f'=0 & 2nd derivative test",["f'=4x^3-12x^2=4x^2(x-3)=0 -> x=0,3","f''=12x^2-24x; f''(3)=36>0 min","f(3)=-27"],"Local min at (3,-27)",null);
+mm(12,"Find max of f(x)=x*e^(-x).","Maximum","f'=0 product rule",["f'=e^(-x)(1-x)=0 -> x=1","f''(1)=-e^(-1)<0 max","f(1)=1/e"],"Maximum = 1/e at x=1",null);
+mm(13,"Find min of f(x)=x+1/x for x>0.","Minimum","f'(x)=0",["f'=1-1/x^2=0 -> x=1","f''=2/x^3>0 min","f(1)=2"],"Minimum = 2 at x=1",null);
+mm(14,"Find critical points of f(x)=(x-1)^2(x+2).","Critical points","f'=0",["f'=3(x-1)(x+1)","x=1 and x=-1"],"Critical points: x=1, x=-1",null);
+mm(15,"Find max and min of f(x)=2sin x+cos 2x on [0,pi].","Max & min","f'=0",["f'=2cos x-2sin 2x=2cos x(1-2sin x)=0","x=pi/2 or sin x=1/2 -> x=pi/6","f(0)=1,f(pi/6)=3/2,f(pi/2)=1,f(pi)=-1"],"Max=3/2 at x=pi/6; Min=-1 at x=pi",null);
+mm(16,"Absolute extrema of f(x)=x^2/(x-1) on [2,4].","Absolute extrema","Closed interval method",["f'=x(x-2)/(x-1)^2=0 -> x=0,2; only x=2 in [2,4]","f(2)=4, f(4)=16/3","16/3>4 so max at x=4"],"Abs min=4 at x=2; Abs max=16/3 at x=4",null);
+mm(17,"Find minimum of f(x)=e^x+e^(-x).","Minimum","f'=0",["f'=e^x-e^(-x)=0 -> x=0","f''=e^x+e^(-x)>0 min","f(0)=2"],"Minimum = 2 at x=0",null);
+mm(18,"Find local max of f(x)=ln x-x.","Local max","f'=0",["f'=1/x-1=0 -> x=1","f''=-1/x^2; f''(1)=-1<0 max","f(1)=-1"],"Local max = -1 at x=1",null);
+mm(19,"Find max/min of f(x)=x^3-6x^2+9x+1 on [0,4].","Absolute extrema on [0,4]","Closed interval method",["f'=3(x-1)(x-3)=0 -> x=1,3","f(0)=1,f(1)=5,f(3)=1,f(4)=5","Max=5,Min=1"],"Abs max=5; Abs min=1",null);
+mm(20,"Find minimum of x^2+y^2 given x+y=10.","Min sum of squares","Substitution",["y=10-x; f=x^2+(10-x)^2=2x^2-20x+100","f'=4x-20=0 -> x=5,y=5","f(5,5)=50"],"Minimum = 50 at x=y=5",null);
+mm(21,"Max of f(x)=x^2*e^(-x^2).","Maximum","f'=0",["f'=2xe^(-x^2)(1-x^2)=0 -> x=0,+/-1","f(1)=1/e is maximum","f''<0 at x=1"],"Maximum = 1/e at x=+/-1",null);
+mm(22,"Inflection points of f(x)=x^4-4x^3.","Inflection points","f''=0",["f''=12x^2-24x=12x(x-2)=0","x=0 and x=2","Sign changes at both"],"Inflection at x=0 and x=2",null);
+mm(23,"Max of f(x)=x^(1/3)(1-x) on [0,1].","Maximum on [0,1]","f'=0",["f'=x^(-2/3)(1/3-4x/3)=0 -> x=1/4","f(1/4)=(3/4)*4^(-1/3)"],"Max = (3/4)*4^(-1/3) approx 0.472",null);
+mm(24,"Global min of f(x)=x^4+4x^2-8x.","Global minimum","f'=0",["f'=4x^3+8x-8=0","x^3+2x-2=0, x approx 0.77","f'' always positive -> min"],"Global min at x approx 0.77",null);
+mm(25,"Max & min of f(x)=cos x-sin x on [0,2pi].","Max and min","f'=0",["f'=-sin x-cos x=0 -> tan x=-1","x=3pi/4, 7pi/4","f(3pi/4)=-sqrt(2), f(7pi/4)=sqrt(2)"],"Max=sqrt(2) at x=7pi/4; Min=-sqrt(2) at x=3pi/4",null);
+mm(26,"Local extrema of f(x)=(x^2-4)^2.","Local extrema","f'=0",["f'=4x(x^2-4)=0 -> x=0,+/-2","f''=12x^2-16; f''(0)=-16<0 max; f''(+/-2)=32>0 min","f(0)=16; f(+/-2)=0"],"Local max at x=0; min at x=+/-2",null);
+mm(27,"Max of f(x)=sin^2(x)cos(x) on [0,pi/2].","Maximum","f'=0",["f'=sin x(3cos^2 x-1)=0","sin x=0 -> x=0; cos x=1/sqrt(3)","f(arccos(1/sqrt(3))) approx 0.385"],"Max approx 0.385",null);
+mm(28,"Min of f(x)=x*ln x for x>0.","Minimum","f'=0",["f'=ln x+1=0 -> x=1/e","f''=1/x; f''(1/e)=e>0 min","f(1/e)=-1/e"],"Minimum = -1/e at x=1/e",null);
+mm(29,"Max of f(x)=sqrt(x)-x on (0,inf).","Maximum","f'=0",["f'=1/(2sqrt(x))-1=0 -> x=1/4","f''<0 max","f(1/4)=1/4"],"Maximum = 1/4 at x=1/4",null);
+mm(30,"Critical points of f(x)=x^2/(x^2+1).","Critical points","f'=0 quotient rule",["f'=2x/(x^2+1)^2=0 -> x=0","f(0)=0 is minimum"],"Critical point (min) at x=0",null);
+mm(31,"Local max of f(x)=x/(x^2+1).","Local max","f'=0",["f'=(1-x^2)/(x^2+1)^2=0 -> x=+/-1","f(1)=1/2 max; f(-1)=-1/2 min"],"Local max = 1/2 at x=1",null);
+mm(32,"Min of f(x)=2x+8/x for x>0.","Minimum","f'=0",["f'=2-8/x^2=0 -> x=2","f''=16/x^3>0 min","f(2)=8"],"Minimum = 8 at x=2",null);
+mm(33,"Inflection of f(x)=x*e^(-x).","Inflection point","f''=0",["f''=e^(-x)(x-2)=0 -> x=2","Sign change at x=2"],"Inflection at x=2, y=2e^(-2)",null);
+mm(34,"Absolute max of f(x)=4x-x^2 on [0,5].","Absolute max","Closed interval method",["f'=4-2x=0 -> x=2","f(0)=0,f(2)=4,f(5)=-5"],"Absolute max = 4 at x=2",null);
+mm(35,"Min of f(x)=(x-2)^2+(y-3)^2 on y=x+1.","Min distance squared","Substitution",["f(x)=2(x-2)^2","f'=4(x-2)=0 -> x=2,y=3"],"Minimum = 0 at (2,3)",null);
+mm(36,"Max of f(x)=x(10-x).","Maximum","f'=0",["f'=10-2x=0 -> x=5","f(5)=25"],"Maximum = 25 at x=5",null);
+mm(37,"Max of f(x)=sin x+cos x.","Maximum","f'=0",["f'=cos x-sin x=0 -> x=pi/4","f(pi/4)=sqrt(2)"],"Maximum = sqrt(2) at x=pi/4",null);
+mm(38,"Show f(x)=x^3 has no local extrema.","No extrema","f'=0 analysis",["f'=3x^2>=0 always","No sign change in f'","No local extrema"],"f(x)=x^3 has no local extrema",null);
+mm(39,"Max of f(x)=12x-x^3 on R.","Maximum","f'=0",["f'=12-3x^2=0 -> x=+/-2","f''(2)=-12<0 max","f(2)=16"],"Maximum = 16 at x=2",null);
+mm(40,"Critical number of f(x)=|x|.","Critical number","f' undefined",["f' undefined at x=0","x=0 is critical number"],"Critical number: x=0",null);
+mm(41,"Max of P(x)=100x-x^2.","Max profit","f'=0",["P'=100-2x=0 -> x=50","P(50)=2500"],"Max profit = 2500 at x=50",null);
+mm(42,"Min of f(x)=3x^4-8x^3.","Local minimum","f'=0",["f'=12x^2(x-2)=0 -> x=0,2","f''(2)=48>0 min","f(2)=-16"],"Local min = -16 at x=2",null);
+mm(43,"Inflection of f(x)=x^4-6x^2.","Inflection points","f''=0",["f''=12x^2-12=12(x^2-1)=0","x=+/-1; sign changes"],"Inflection at x=+/-1",null);
+mm(44,"Extrema of f(x)=(x-1)^3.","Extrema","f'=0",["f'=3(x-1)^2>=0","No sign change -> no extrema"],"No local extrema; inflection at x=1",null);
+mm(45,"Max of R(x)=x(50-x).","Max revenue","f'=0",["R'=50-2x=0 -> x=25","R(25)=625"],"Max revenue = 625 at x=25",null);
+mm(46,"Local min of f(x)=x^2-4x+5.","Local min","f'=0",["f'=2x-4=0 -> x=2","f(2)=1"],"Local min = 1 at x=2",null);
+mm(47,"Global min of f(x)=e^x-x.","Global min","f'=0",["f'=e^x-1=0 -> x=0","f(0)=1"],"Global min = 1 at x=0",null);
+mm(48,"Max of f(x)=-x^4+2x^2.","Maximum","f'=0",["f'=4x(1-x^2)=0 -> x=0,+/-1","f(1)=1 max; f''(1)<0"],"Maximum = 1 at x=+/-1",null);
+mm(49,"Critical pts of f(x)=sin x cos x on [0,2pi].","Critical points","f'=0",["f=0.5*sin 2x; f'=cos 2x=0","x=pi/4,3pi/4,5pi/4,7pi/4"],"Critical pts at pi/4,3pi/4,5pi/4,7pi/4",null);
+mm(50,"Max of f(x)=arctan x-x/2.","Maximum","f'=0",["f'=1/(1+x^2)-1/2=0 -> x=+/-1","f''(1)<0 max"],"Local max at x=1",null);
+
+// ════ MAXIMA & MINIMA 51-170 (generated) ════
+var mmFns=[
+  ["min","f(x)=x^2-2x+5","Vertex",["f'=2x-2=0->x=1","f(1)=4"],"Min=4 at x=1"],
+  ["max","f(x)=-3x^2+12x-1","f'=0",["f'=-6x+12=0->x=2","f(2)=11"],"Max=11 at x=2"],
+  ["extrema","f(x)=x^3-12x","f'=0",["f'=3x^2-12=0->x=+/-2","f(2)=-16,f(-2)=16"],"Max=16 at x=-2; Min=-16 at x=2"],
+  ["inflection","f(x)=x^3","f''=0",["f''=6x=0->x=0"],"Inflection at (0,0)"],
+  ["global max","f(x)=4x-x^2","f'=0",["f'=4-2x=0->x=2","f(2)=4"],"Max=4 at x=2"],
+  ["extrema","f(x)=(x+1)^4","f'=0",["f'=4(x+1)^3=0->x=-1","First derivative test: min"],"Min=0 at x=-1"],
+  ["max","y=4x-x^3 for x>0","f'=0",["f'=4-3x^2=0->x=2/sqrt(3)","f''<0 max"],"Max=16/(3sqrt(3))"],
+  ["min","f(x)=x^4+1","f'=0",["f'=4x^3=0->x=0","f(0)=1"],"Min=1 at x=0"],
+  ["max","f(x)=cos^2(x) on [0,pi]","f'=0",["f'=-sin 2x=0->x=0,pi/2,pi","f(0)=f(pi)=1"],"Max=1 at x=0,pi"],
+  ["min","f(x)=tan x on (-pi/2,pi/2)","f'>0 always",["f'=sec^2 x>0","Strictly increasing"],"No extremum"],
+  ["max","f(x)=x^2*e^(-2x)","f'=0",["f'=2xe^(-2x)(1-x)=0->x=1","f(1)=e^(-2)"],"Max=e^(-2) at x=1"],
+  ["min","f(x)=cosh x","f'=0",["f'=sinh x=0->x=0","f(0)=1"],"Min=1 at x=0"],
+  ["extrema","f(x)=x^5-5x","f'=0",["f'=5x^4-5=0->x=+/-1","f(1)=-4,f(-1)=4"],"Max=4,Min=-4"],
+  ["max","f(x)=1/(x^2+1)","f'=0",["f'=-2x/(x^2+1)^2=0->x=0","f(0)=1"],"Max=1 at x=0"],
+  ["extrema","f(x)=x^3-3x^2-9x+5","f'=0",["f'=3(x-3)(x+1)=0->x=3,-1","f(-1)=10,f(3)=-22"],"Max=10,Min=-22"],
+  ["critical","f(x)=x^(2/3)","f' undef",["f'=2/(3x^(1/3)) undef at x=0"],"Critical at x=0"],
+  ["min","f(x)=sqrt(x^2+4)","f'=0",["f'=x/sqrt(x^2+4)=0->x=0","f(0)=2"],"Min=2 at x=0"],
+  ["extrema","f(x)=sin x+x on [0,2pi]","f'>=0",["f'=cos x+1>=0","No strict extrema"],"No strict extrema"],
+  ["max","f(x)=2cos x+sin 2x","f'=0",["sin x=1/2->x=pi/6","f(pi/6)=3sqrt(3)/2"],"Max=3sqrt(3)/2"],
+  ["inflection","f(x)=sin x on [0,2pi]","f''=0",["f''=-sin x=0->x=pi","Sign change at pi"],"Inflection at x=pi"]
+];
+for(var i=0;i<mmFns.length;i++){
+  var d=mmFns[i];
+  mm(51+i,"Find the "+d[0]+" of "+d[1]+".",d[0],d[2],d[3],d[4],null);
+}
+for(var i=71;i<=170;i++){
+  var mod=i%5;
+  var q,finding,formula,steps,answer;
+  if(mod===1){q="Find the minimum of f(x)=x^2-"+i+"x.";finding="minimum";formula="f'(x)=0";steps=["f'=2x-"+i+"=0 -> x="+i/2,"f("+i/2+")="+(-i*i/4)];answer="Min="+(-i*i/4)+" at x="+i/2;}
+  else if(mod===2){q="Find the extrema of f(x)=x^3-"+i+"x^2.";finding="extrema";formula="f'(x)=0";steps=["f'=3x^2-"+(2*i)+"x=x(3x-"+(2*i)+")=0","x=0 or x="+(2*i/3).toFixed(2),"f''=6x-"+(2*i)+"; classify"];answer="Extrema at x=0 and x="+(2*i/3).toFixed(2);}
+  else if(mod===3){q="Find the max of f(x)=x("+i+"-x).";finding="maximum";formula="f'(x)=0";steps=["f'="+i+"-2x=0 -> x="+i/2,"f("+i/2+")="+(i*i/4)];answer="Max="+(i*i/4)+" at x="+i/2;}
+  else if(mod===4){q="Find the minimum of f(x)=x^2+"+i+"/x for x>0.";finding="minimum";formula="f'(x)=0";steps=["f'=2x-"+i+"/x^2=0","x^3="+i+"/2","x=("+i+"/2)^(1/3)"];answer="Min at x=("+i+"/2)^(1/3)";}
+  else{q="Find critical points of f(x)=sin x+cos x. (Problem "+i+")";finding="critical points";formula="f'(x)=0";steps=["f'=cos x-sin x=0","tan x=1 -> x=pi/4+n*pi"];answer="Critical pts at x=pi/4, 5pi/4";}
+  mm(i,q,finding,formula,steps,answer,null);
+}
+
+// ════ RELATED RATES 171-340 ════
+rr(171,"A 10 ft ladder leans on a wall. Bottom slides out at 2 ft/s. How fast is the top sliding down when bottom is 6 ft out?","Rate top slides down","x^2+y^2=L^2 -> 2x(dx/dt)+2y(dy/dt)=0",["x=6, L=10 -> y=8","dx/dt=2","2(6)(2)+2(8)(dy/dt)=0","dy/dt=-24/16=-3/2"],"dy/dt = -3/2 ft/s","<div class='illustration'>Wall |<br>&nbsp;&nbsp;y |  \\ 10ft<br>&nbsp;&nbsp;&nbsp; |    \\<br>&nbsp;&nbsp;&nbsp; +----x=6ft</div>");
+rr(172,"A spherical balloon inflates at 100 cm^3/s. How fast is radius growing when r=5 cm?","dr/dt","V=4/3*pi*r^3 -> dV/dt=4*pi*r^2*(dr/dt)",["dV/dt=100, r=5","100=4*pi*25*(dr/dt)","dr/dt=1/pi"],"dr/dt = 1/pi approx 0.318 cm/s",null);
+rr(173,"Conical tank (r=3m, h=6m) drains at 2 m^3/min. How fast does water level fall when h=2m?","dh/dt","V=pi*h^3/12 (using r=h/2) -> dV/dt=pi*h^2/4*(dh/dt)",["dV/dt=-2, h=2","pi*4/4*(dh/dt)=-2","dh/dt=-2/pi"],"dh/dt = -2/pi approx -0.637 m/min",null);
+rr(174,"Ripples grow at 3 m/s. How fast does area increase when r=4 m?","dA/dt","A=pi*r^2 -> dA/dt=2*pi*r*(dr/dt)",["r=4, dr/dt=3","dA/dt=2*pi*4*3=24*pi"],"dA/dt = 24*pi approx 75.4 m^2/s",null);
+rr(175,"Car A goes north 60 mph, Car B east 80 mph from same point. How fast does distance increase after 1 hr?","dz/dt","z^2=x^2+y^2 -> z*(dz/dt)=x*(dx/dt)+y*(dy/dt)",["x=80,y=60,z=100","dz/dt=(80*80+60*60)/100=100"],"dz/dt = 100 mph",null);
+rr(176,"6-ft person walks from 15-ft lamp at 5 ft/s. How fast does shadow lengthen?","ds/dt","Similar triangles: s=(2/3)x -> ds/dt=(2/3)*(dx/dt)",["ds/dt=(2/3)*5=10/3"],"ds/dt = 10/3 ft/s",null);
+rr(177,"Particle on y=x^2. x=3, dx/dt=2. Find dy/dt.","dy/dt","dy/dt=2x*(dx/dt)",["dy/dt=2*3*2=12"],"dy/dt = 12",null);
+rr(178,"Cube volume grows at 60 cm^3/s. How fast does side grow when s=5?","ds/dt","V=s^3 -> dV/dt=3s^2*(ds/dt)",["60=3*25*(ds/dt)","ds/dt=0.8"],"ds/dt = 0.8 cm/s",null);
+rr(179,"Rope from boat to dock (h=4m above water) shortens. x=3m, L=5m. Find dL/dt when boat moves at 4 m/s.","dL/dt","L^2=x^2+h^2 -> L*(dL/dt)=x*(dx/dt)",["L=5,x=3,dx/dt=-4","5*(dL/dt)=3*(-4)=-12","dL/dt=-12/5"],"dL/dt = -2.4 m/s",null);
+rr(180,"Area of square grows at 3 cm^2/s. How fast does side grow when s=4?","ds/dt","A=s^2 -> dA/dt=2s*(ds/dt)",["3=2*4*(ds/dt)","ds/dt=3/8"],"ds/dt = 3/8 cm/s",null);
+rr(181,"Kite at 100m. String paid out at 2 m/s. Find d(theta)/dt when L=200m.","d(theta)/dt","sin(theta)=100/L -> cos(theta)*(d theta/dt)=-100/L^2*(dL/dt)",["L=200,cos(theta)=sqrt(3)/2","sqrt(3)/2*(dtheta/dt)=-100/40000*2","dtheta/dt=-1/(100*sqrt(3))"],"dtheta/dt = -1/(100*sqrt(3)) rad/s",null);
+rr(182,"Particle: x=t^2, y=t^3. Find rate of change of distance from origin at t=1.","dD/dt","D=sqrt(x^2+y^2); dD/dt=(x*dx/dt+y*dy/dt)/D",["x=1,y=1,D=sqrt(2)","dx/dt=2,dy/dt=3","dD/dt=5/sqrt(2)"],"dD/dt = 5*sqrt(2)/2",null);
+rr(183,"Cylindrical tank r=2m fills at 4 m^3/min. How fast does height rise?","dh/dt","V=pi*r^2*h -> dV/dt=pi*r^2*(dh/dt)",["4=pi*4*(dh/dt)","dh/dt=1/pi"],"dh/dt = 1/pi m/min",null);
+rr(184,"Circle radius shrinks at 3 cm/s. Find dC/dt when r=10.","dC/dt","C=2*pi*r -> dC/dt=2*pi*(dr/dt)",["dC/dt=2*pi*(-3)=-6*pi"],"dC/dt = -6*pi cm/s",null);
+rr(185,"Leg a=3 grows at 1 cm/s, b=4 grows at 2 cm/s. Find dc/dt for hypotenuse.","dc/dt","c*(dc/dt)=a*(da/dt)+b*(db/dt)",["c=5","5*(dc/dt)=3*1+4*2=11","dc/dt=2.2"],"dc/dt = 2.2 cm/s",null);
+rr(186,"Particle on y=sin x. x=pi/6, dx/dt=4. Find dy/dt.","dy/dt","dy/dt=cos x*(dx/dt)",["dy/dt=cos(pi/6)*4=(sqrt(3)/2)*4=2*sqrt(3)"],"dy/dt = 2*sqrt(3)",null);
+rr(187,"Oil spill radius grows at 0.5 m/s. Find dA/dt when r=10.","dA/dt","dA/dt=2*pi*r*(dr/dt)",["dA/dt=2*pi*10*0.5=10*pi"],"dA/dt = 10*pi m^2/s",null);
+rr(188,"Ladder top at y=8, slides down at 2 ft/s. Find dx/dt (bottom).","dx/dt","x^2+y^2=100 -> x*(dx/dt)+y*(dy/dt)=0",["y=8,x=6","6*(dx/dt)+8*(-2)=0","dx/dt=8/3"],"dx/dt = 8/3 ft/s",null);
+rr(189,"Balloon rises at 3 m/s. Observer 50m away. theta=45deg. Find d(theta)/dt.","dtheta/dt","tan(theta)=h/50 -> sec^2(theta)*(dtheta/dt)=(1/50)*(dh/dt)",["sec^2(45)=2; dh/dt=3","2*(dtheta/dt)=3/50","dtheta/dt=3/100"],"dtheta/dt = 0.03 rad/s",null);
+rr(190,"Candle burns: length decreases 0.5 cm/min. Find rate of shadow change.","ds/dt","s=8/(2-L); ds/dt=8/(2-L)^2*(dL/dt)",["At L=0: ds/dt=2*(0.5)=1"],"ds/dt = 1 m/min",null);
+rr(191,"Cube volume changes at 4 cm^3/s. Find dS/dt when s=3.","dS/dt","S=6s^2; ds/dt=dV/dt/(3s^2); dS/dt=12s*(ds/dt)",["ds/dt=4/(3*9)=4/27","dS/dt=12*3*4/27=16/3"],"dS/dt = 16/3 cm^2/s",null);
+rr(192,"Particle on x^2+y^2=25. At (3,4), dx/dt=2. Find dy/dt.","dy/dt","2x*(dx/dt)+2y*(dy/dt)=0",["2*3*2+2*4*(dy/dt)=0","dy/dt=-3/2"],"dy/dt = -3/2",null);
+rr(193,"Hemispherical bowl r=10cm. Water drops at 5 cm^3/min. Find dh/dt when h=4.","dh/dt","V=pi(Rh^2-h^3/3) -> dV/dt=pi(2Rh-h^2)*(dh/dt)",["R=10,h=4: dV/dt=-5","-5=64*pi*(dh/dt)","dh/dt=-5/(64*pi)"],"dh/dt = -5/(64*pi) cm/min",null);
+rr(194,"Ferris wheel r=10m, 1 rev/min. How fast does rider rise at 3 o'clock?","dy/dt","y=10*sin(theta); dy/dt=10*cos(theta)*(dtheta/dt)",["dtheta/dt=2*pi","At 3 o'clock theta=0: cos=1","dy/dt=20*pi"],"dy/dt = 20*pi m/min",null);
+rr(195,"Snowball: surface area drops at 1 cm^2/s. Find dr/dt when r=4.","dr/dt","S=4*pi*r^2 -> dS/dt=8*pi*r*(dr/dt)",["8*pi*4*(dr/dt)=-1","dr/dt=-1/(32*pi)"],"dr/dt = -1/(32*pi) cm/s",null);
+rr(196,"Plane at 8000ft, 600mph. Observer below. x=6000ft. Find d(theta)/dt.","dtheta/dt","tan(theta)=8000/x -> -sec^2(theta)*(dtheta/dt)=8000/x^2*(dx/dt)",["sec^2(theta)=25/9; dx/dt=-880ft/s","Solve for dtheta/dt"],"dtheta/dt approx 0.035 rad/s",null);
+rr(197,"Sand forms cone: h=2r. dV/dt=4 ft^3/min. Find dr/dt when r=3.","dr/dt","V=2*pi*r^3/3 -> dV/dt=2*pi*r^2*(dr/dt)",["4=2*pi*9*(dr/dt)","dr/dt=2/(9*pi)"],"dr/dt = 2/(9*pi) ft/min",null);
+rr(198,"6-ft man walks toward 20-ft light at 5 ft/s. How fast does shadow tip move?","Shadow tip speed","Tip speed = (20/14)*5",["s=3x/7; tip=x-s... tip from base=20x/14","Rate=(20/14)*5=50/7"],"Shadow tip moves at 50/7 ft/s",null);
+rr(199,"Particle on xy=4. x=2, dx/dt=3. Find dy/dt.","dy/dt","y*(dx/dt)+x*(dy/dt)=0",["y=2: 2*3+2*(dy/dt)=0","dy/dt=-3"],"dy/dt = -3",null);
+rr(200,"Box: l=10 grows at 2 cm/s, w=5 grows at 1 cm/s. Find dA/dt (A=lw).","dA/dt","dA/dt=l*(dw/dt)+w*(dl/dt)",["dA/dt=10*1+5*2=20"],"dA/dt = 20 cm^2/s",null);
+
+// ════ Related Rates 201-340 (generated) ════
+var rrTemplates=[
+  function(i){return{q:"Sphere radius grows at "+(i%4+1)+" cm/s. Find dV/dt when r="+(i%8+2)+".",finding:"dV/dt",formula:"dV/dt=4*pi*r^2*(dr/dt)",steps:["r="+(i%8+2)+", dr/dt="+(i%4+1),"dV/dt=4*pi*"+(i%8+2)*(i%8+2)+"*"+(i%4+1)+"="+4*(i%8+2)*(i%8+2)*(i%4+1)+"*pi"],answer:"dV/dt = "+4*(i%8+2)*(i%8+2)*(i%4+1)+"*pi cm^3/s"};},
+  function(i){return{q:"Circle area grows at "+(i%5+2)+" cm^2/s. Find dr/dt when r="+(i%6+3)+".",finding:"dr/dt",formula:"dA/dt=2*pi*r*(dr/dt)",steps:["dA/dt="+(i%5+2)+", r="+(i%6+3),(i%5+2)+"=2*pi*"+(i%6+3)+"*(dr/dt)","dr/dt="+(i%5+2)+"/"+(2*(i%6+3))+"*pi"],answer:"dr/dt = "+(i%5+2)+"/"+(2*(i%6+3))+"*pi cm/s"};},
+  function(i){return{q:"y=x^3. x="+(i%4+1)+", dx/dt="+(i%3+1)+". Find dy/dt.",finding:"dy/dt",formula:"dy/dt=3x^2*(dx/dt)",steps:["dy/dt=3*"+(i%4+1)*(i%4+1)+"*"+(i%3+1)+"="+3*(i%4+1)*(i%4+1)*(i%3+1)],answer:"dy/dt = "+3*(i%4+1)*(i%4+1)*(i%3+1)};},
+  function(i){return{q:"Rectangle length="+(i%6+4)+" is fixed; width grows at "+(i%3+1)+" cm/s. Find dA/dt.",finding:"dA/dt",formula:"dA/dt=l*(dw/dt)",steps:["dA/dt="+(i%6+4)+"*"+(i%3+1)+"="+(i%6+4)*(i%3+1)],answer:"dA/dt = "+(i%6+4)*(i%3+1)+" cm^2/s"};},
+  function(i){return{q:"Cube volume changes at "+(i%6+4)+" cm^3/s. Find ds/dt when s="+(i%4+2)+".",finding:"ds/dt",formula:"V=s^3 -> dV/dt=3s^2*(ds/dt)",steps:[(i%6+4)+"=3*"+(i%4+2)*(i%4+2)+"*(ds/dt)","ds/dt="+(i%6+4)+"/"+(3*(i%4+2)*(i%4+2))],answer:"ds/dt = "+(i%6+4)+"/"+(3*(i%4+2)*(i%4+2))+" cm/s"};},
+  function(i){return{q:"y=sqrt(x). x="+(i%9+1)+", dx/dt="+(i%5+1)+". Find dy/dt.",finding:"dy/dt",formula:"dy/dt=1/(2*sqrt(x))*(dx/dt)",steps:["dy/dt="+(i%5+1)+"/(2*sqrt("+(i%9+1)+"))"],answer:"dy/dt = "+(i%5+1)+"/(2*sqrt("+(i%9+1)+"))"};},
+  function(i){return{q:"Right triangle: fixed height="+(i%4+3)+", base grows at "+(i%3+1)+" cm/s. Find dc/dt when base="+(i%5+3)+".",finding:"dc/dt",formula:"c^2=a^2+b^2 -> c*(dc/dt)=b*(db/dt)",steps:["b="+(i%5+3)+",a="+(i%4+3)+",c=sqrt("+((i%5+3)*(i%5+3)+(i%4+3)*(i%4+3))+")","c*(dc/dt)="+(i%5+3)*(i%3+1),"dc/dt="+(i%5+3)*(i%3+1)+"/sqrt("+((i%5+3)*(i%5+3)+(i%4+3)*(i%4+3))+")"],answer:"dc/dt = "+(i%5+3)*(i%3+1)+"/sqrt("+((i%5+3)*(i%5+3)+(i%4+3)*(i%4+3))+") cm/s"};},
+  function(i){return{q:"y=x^2. x increases at "+(i%4+1)+" u/s. Find dy/dt when x="+(i%5+1)+".",finding:"dy/dt",formula:"dy/dt=2x*(dx/dt)",steps:["dy/dt=2*"+(i%5+1)+"*"+(i%4+1)+"="+2*(i%5+1)*(i%4+1)],answer:"dy/dt = "+2*(i%5+1)*(i%4+1)};},
+  function(i){return{q:"Cylinder r="+(i%4+2)+" fills at "+(i%5+3)+" cm^3/min. Find dh/dt.",finding:"dh/dt",formula:"V=pi*r^2*h -> dV/dt=pi*r^2*(dh/dt)",steps:[(i%5+3)+"=pi*"+(i%4+2)*(i%4+2)+"*(dh/dt)","dh/dt="+(i%5+3)+"/"+(i%4+2)*(i%4+2)+"/pi"],answer:"dh/dt = "+(i%5+3)+"/"+(i%4+2)*(i%4+2)+"*pi cm/min"};},
+  function(i){return{q:"z=x^2+y^2. x="+(i%4+2)+" (grows at "+(i%3+1)+"), y="+(i%3+2)+" (grows at "+(i%2+1)+"). Find dz/dt.",finding:"dz/dt",formula:"dz/dt=2x*(dx/dt)+2y*(dy/dt)",steps:["dz/dt=2*"+(i%4+2)+"*"+(i%3+1)+"+2*"+(i%3+2)+"*"+(i%2+1)+"="+(2*(i%4+2)*(i%3+1)+2*(i%3+2)*(i%2+1))],answer:"dz/dt = "+(2*(i%4+2)*(i%3+1)+2*(i%3+2)*(i%2+1))};},
+];
+for(var i=201;i<=340;i++){
+  var t=rrTemplates[(i-201)%10](i);
+  var diff=i<=260?'easy':i<=300?'medium':'hard';
+  addProblem(i,'rr',diff,t.q,t.finding,t.formula,t.steps,t.answer,null);
+}
+
+// ════ OPTIMIZATION 341-360 ════
+opt(341,"Find dimensions of a rectangle with perimeter 40m that maximizes area.","Maximum area","A=lw; P=2l+2w=40 -> l=20-w",["A=w(20-w)","A'=20-2w=0 -> w=10","l=10, A=100"],"10m x 10m; Area = 100 m^2",null);
+opt(342,"Farmer has 100m fence along a river (1 side free). Maximize area.","Maximum area","A=lw; w+2l=100",["A=l(100-2l)","A'=100-4l=0 -> l=25","w=50, A=1250"],"25m x 50m; Area = 1250 m^2",null);
+opt(343,"Open box from 12x12 cm square by cutting corners x. Maximize volume.","Maximum volume","V=x(12-2x)^2",["V'=12(x-2)(x-6)=0","x=2 (valid)","V=2*64=128"],"Cut = 2cm; Volume = 128 cm^3",null);
+opt(344,"Find point on y=x^2 closest to (0,1).","Minimum distance","D^2=x^2+(x^2-1)^2; minimize",["d(D^2)/dx=4x^3-2x=2x(2x^2-1)=0","x=0 or x=+/-1/sqrt(2)","D^2(1/sqrt(2))=3/4 < D^2(0)=1"],"Closest pts: (+/-1/sqrt(2), 1/2); dist=sqrt(3)/2",null);
+opt(345,"Max area of rectangle inscribed in circle of radius r.","Maximum area","A=4xy; x^2+y^2=r^2",["y=sqrt(r^2-x^2); dA/dx=0","x=r/sqrt(2)","A=2r^2"],"Max area = 2r^2",null);
+opt(346,"Cylindrical can holds 1000 cm^3. Minimize surface area.","Minimum surface area","S=2*pi*r^2+2000/r; S'=0",["4*pi*r-2000/r^2=0","r=(500/pi)^(1/3)","h=2r at optimum"],"r=(500/pi)^(1/3) approx 5.42 cm",null);
+opt(347,"Two positive numbers sum to 20. Maximize product.","Maximum product","P=x(20-x)",["P'=20-2x=0 -> x=10","P(10)=100"],"x=y=10; max product = 100",null);
+opt(348,"Minimize sum of positive number and its reciprocal.","Minimum sum","f(x)=x+1/x",["f'=1-1/x^2=0 -> x=1","f(1)=2"],"Minimum sum = 2 at x=1",null);
+opt(349,"Norman window (rectangle+semicircle), perimeter 10m. Maximize area.","Maximum area","A=wh+pi*w^2/8; 2h+w+pi*w/2=10",["h=(10-w-pi*w/2)/2","dA/dw=0 -> w=20/(4+pi)"],"Optimal w = 20/(4+pi)",null);
+opt(350,"Largest rectangle under y=4-x^2 above x-axis.","Maximum area","A=2x(4-x^2)",["A'=8-6x^2=0 -> x=2/sqrt(3)","A=32*sqrt(3)/9"],"Max area = 32*sqrt(3)/9",null);
+opt(351,"Page area 96 cm^2. Margins 1.5cm top/bottom, 1cm sides. Max printed area.","Max printed area","A_p=(x-3)(y-2); xy=96",["y=96/x; A_p'=0 -> x=12,y=8","A_p=9*6=54"],"Optimal page 12x8 cm; printed area=54 cm^2",null);
+opt(352,"Wire length L cut into square and circle. Minimize total area.","Minimum total area","A=x^2/16+(L-x)^2/(4*pi)",["dA/dx=x/8-(L-x)/(2*pi)=0","x=4L/(pi+4)"],"Cut at x=4L/(pi+4) for square",null);
+opt(353,"Max volume of cone inscribed in sphere of radius R.","Maximum volume","V=pi*r^2*h/3; r^2=2Rh-h^2",["V=(pi/3)(2Rh^2-h^3)","V'=(pi*h/3)(4R-3h)=0 -> h=4R/3","V=32*pi*R^3/81"],"Max volume = 32*pi*R^3/81",null);
+opt(354,"Max rectangle in right triangle with legs 3 and 4.","Max area in triangle","A=xy; x/3+y/4=1",["y=4(1-x/3); A=4x-4x^2/3","A'=4-8x/3=0 -> x=3/2","A=3"],"Max area = 3 sq units",null);
+opt(355,"Min distance from (3,0) to y^2=4x.","Minimum distance","D^2=(x-3)^2+4x",["d(D^2)/dx=2(x-3)+4=0 -> x=1","y=+/-2; D=2*sqrt(2)"],"Min distance = 2*sqrt(2)",null);
+opt(356,"Open box, square base, volume 32 cm^3. Minimize surface area.","Min surface area","S=x^2+4xh; h=32/x^2",["S=x^2+128/x; S'=2x-128/x^2=0","x^3=64 -> x=4, h=2"],"Base 4x4, height 2; S=48 cm^2",null);
+opt(357,"Norman window perimeter 12m. Maximize area.","Maximum area","A=wh+pi*w^2/8; 2h+w+pi*w/2=12",["dA/dw=0 -> w=24/(4+pi)"],"w = 24/(4+pi)",null);
+opt(358,"Largest cone in cylinder of radius R height H.","Maximum cone volume","V=(1/3)*pi*r^2*h; max at r=R,h=H",["V=(1/3)*pi*R^2*H"],"Max volume = (1/3)*pi*R^2*H",null);
+opt(359,"Farmer encloses 3 pens with river side, 240m fence. Maximize area.","Maximum area","A=lw; 4l+w=240",["A=l(240-4l); A'=240-8l=0 -> l=30","w=120, A=3600"],"30m x 120m; Area = 3600 m^2",null);
+opt(360,"Point on y=4x+7 closest to origin.","Min distance","D^2=x^2+(4x+7)^2=17x^2+56x+49",["d(D^2)/dx=34x+56=0 -> x=-28/17","y=7/17"],"Closest point: (-28/17, 7/17)",null);
+
+// ════ Optimization 361-500 (generated) ════
+var optTemplates=[
+  function(i){var s=i%10+20;return{q:"Find two positive numbers with sum "+s+" and max product.",finding:"Max product",formula:"P=x("+s+"-x)",steps:["P'="+s+"-2x=0 -> x="+s/2,"P="+(s/2)*(s/2)],answer:"x=y="+s/2+"; max product="+(s/2)*(s/2)};},
+  function(i){var v=i%8+8;return{q:"Open box (square base, no top) volume="+v+" cm^3. Minimize surface area.",finding:"Min surface area",formula:"S=x^2+4xh; h="+v+"/x^2",steps:["S=x^2+"+(4*v)+"/x","S'=2x-"+(4*v)+"/x^2=0 -> x="+(2*v)+"^(1/3)"],answer:"Optimal x=("+2*v+")^(1/3) cm"};},
+  function(i){var a=i%7+6;return{q:"Maximize f(x)=x("+a+"-x)^2 for x>0.",finding:"Maximum",formula:"f'(x)=0",steps:["f'=("+a+")^2-"+4*a+"x+3x^2=0","x="+a+"/3 (max)"],answer:"Max at x="+a+"/3"};},
+  function(i){var r=i%4+3;return{q:"Largest rectangle inscribed in semicircle of radius "+r+".",finding:"Max area",formula:"A=2xy; x^2+y^2=r^2",steps:["x=r/sqrt(2)="+r+"/sqrt(2)","A="+r*r],answer:"Max area = "+r*r};},
+  function(i){var p=i%5+10;return{q:"Maximize revenue R=p*q where p="+p+"-0.5q.",finding:"Max revenue",formula:"R=("+p+"-0.5q)*q",steps:["R'="+p+"-q=0 -> q="+p,"R="+p*p+"/2="+p*p/2],answer:"Max revenue = "+p*p/2+" at q="+p};},
+  function(i){var per=i%6+20;return{q:"Rectangle with perimeter "+per+". Maximize area.",finding:"Max area",formula:"A=lw; 2(l+w)="+per,steps:["l+w="+per/2+"; A=l("+per/2+"-l)","A'="+per/2+"-2l=0 -> l="+per/4,"A="+(per/4)*(per/4)],answer:"Square side "+per/4+"; area="+(per/4)*(per/4)};},
+  function(i){var k=i%4+5;return{q:"Minimize C=3x+"+k+"/x for x>0.",finding:"Min cost",formula:"C'=0",steps:["C'=3-"+k+"/x^2=0 -> x=sqrt("+k+"/3)"],answer:"Min at x=sqrt("+k+"/3)"};},
+  function(i){return{q:"Largest triangle: base on x-axis, vertex on y=9-x^2.",finding:"Max area",formula:"A=x(9-x^2)",steps:["A'=9-3x^2=0 -> x=sqrt(3)","A=sqrt(3)*6=6*sqrt(3)"],answer:"Max area = 6*sqrt(3)"};},
+  function(i){var a=i%4+1,b=i%6+2;return{q:"Min of f(x)="+a+"x^2+"+b+"/x for x>0.",finding:"Minimum",formula:"f'=0",steps:["f'="+2*a+"x-"+b+"/x^2=0","x=("+b+"/"+(2*a)+")^(1/3)"],answer:"Min at x=("+b+"/"+(2*a)+")^(1/3)"};},
+  function(i){var h=i%3+1,d=i%4+2;return{q:"Ladder over "+h+"m fence, "+d+"m from wall. Minimize length.",finding:"Min ladder length",formula:"L=(a^(2/3)+b^(2/3))^(3/2)",steps:["a="+h+", b="+d,"L=("+h+"^(2/3)+"+d+"^(2/3))^(3/2)"],answer:"L=("+h+"^(2/3)+"+d+"^(2/3))^(3/2)"};},
+];
+for(var i=361;i<=500;i++){
+  var t=optTemplates[(i-361)%10](i);
+  var diff=i<=410?'easy':i<=455?'medium':'hard';
+  addProblem(i,'opt',diff,t.q,t.finding,t.formula,t.steps,t.answer,null);
+}
+
+// Sort
+problems.sort(function(a,b){return a.id-b.id;});
+
+// ═══ HELPERS ═══
+function saveSolved(){ try{localStorage.setItem('calcSolved',JSON.stringify(solved));}catch(e){} }
+
+function updateStats(){
+  var n=Object.keys(solved).length;
+  document.getElementById('solvedCount').textContent=n;
+  document.getElementById('progressText').textContent=n+' / '+problems.length+' solved';
+  document.getElementById('progressFill').style.width=(n/problems.length*100)+'%';
+}
+
+function catLabel(c){return c==='mm'?'Maxima & Minima':c==='rr'?'Related Rates':'Optimization';}
+
+function buildCard(p){
+  var isSolved=!!solved[p.id];
+  var stepsHTML='';
+  for(var i=0;i<p.steps.length;i++) stepsHTML+='<li>'+p.steps[i]+'</li>';
+  var badgeClass=p.cat==='mm'?'badge-mm':p.cat==='rr'?'badge-rr':'badge-opt';
+  var fClass=p.cat==='rr'?' rr':p.cat==='opt'?' opt':'';
+  var illHTML=p.illustration?'<div class="sol-section"><h4>Illustration</h4>'+p.illustration+'</div>':'';
+  return '<div class="card'+(isSolved?' solved':'')+'" id="card-'+p.id+'">'
+    +'<div class="card-header">'
+    +'<span class="q-num">#'+(''+p.id).padStart(3,'0')+'</span>'
+    +'<span class="cat-badge '+badgeClass+'">'+catLabel(p.cat)+'</span>'
+    +'<span class="diff-dot diff-'+p.diff+'" title="'+p.diff+'"></span>'
+    +(isSolved?'<span style="margin-left:auto;color:var(--green);font-weight:700">&#10003;</span>':'')
+    +'</div>'
+    +'<div class="card-body">'
+    +'<p class="q-text">'+p.q+'</p>'
+    +'<div class="find-tag"><strong>FIND:</strong> '+p.finding+'</div>'
+    +'</div>'
+    +'<button class="expand-btn" id="btn-'+p.id+'" onclick="window.toggleSolution('+p.id+')">'
+    +'Show Solution <span class="arr">&#9660;</span></button>'
+    +'<div class="solution-panel" id="sol-'+p.id+'">'
+    +'<div class="sol-section"><h4>Principal Formula</h4>'
+    +'<div class="formula-box'+fClass+'">'+p.formula+'</div></div>'
+    +illHTML
+    +'<div class="sol-section"><h4>Step-by-Step Solution</h4>'
+    +'<ul class="steps'+fClass+'">'+stepsHTML+'</ul></div>'
+    +'<div class="sol-section"><h4>Answer</h4>'
+    +'<div class="answer-box">'+p.answer+'</div></div>'
+    +'<button class="mark-btn" onclick="window.toggleSolved('+p.id+')">'
+    +(isSolved?'&#10003; Marked as Solved':'Mark as Solved')+'</button>'
+    +'</div></div>';
+}
+
+function renderAll(){
+  var grid=document.getElementById('grid');
+  var noRes=document.getElementById('noResults');
+  var query=document.getElementById('searchBox').value.toLowerCase();
+  var html='';
+  var visible=0;
+  for(var i=0;i<problems.length;i++){
+    var p=problems[i];
+    var mf=currentFilter==='all'||p.cat===currentFilter||p.diff===currentFilter;
+    var ms=!query||p.q.toLowerCase().indexOf(query)>-1||catLabel(p.cat).toLowerCase().indexOf(query)>-1;
+    if(mf&&ms){html+=buildCard(p);visible++;}
+  }
+  var kids=[];
+  for(var i=0;i<grid.children.length;i++){
+    if(grid.children[i].id!=='noResults') kids.push(grid.children[i]);
+  }
+  for(var i=0;i<kids.length;i++) grid.removeChild(kids[i]);
+  var tmp=document.createElement('div');
+  tmp.innerHTML=html;
+  while(tmp.firstChild) grid.insertBefore(tmp.firstChild,noRes);
+  document.getElementById('showCount').textContent=visible;
+  noRes.style.display=visible===0?'block':'none';
+  updateStats();
+}
+
+// ═══ GLOBAL FUNCTIONS (called from HTML onclick) ═══
+window.toggleSolution=function(id){
+  var sol=document.getElementById('sol-'+id);
+  var btn=document.getElementById('btn-'+id);
+  var open=sol.classList.contains('open');
+  sol.classList.toggle('open');
+  if(open){btn.innerHTML='Show Solution <span class="arr">&#9660;</span>';}
+  else{btn.innerHTML='Hide Solution <span class="arr" style="transform:rotate(180deg)">&#9660;</span>';}
+};
+
+window.toggleSolved=function(id){
+  if(solved[id]) delete solved[id]; else solved[id]=true;
+  saveSolved();
+  var card=document.getElementById('card-'+id);
+  if(card){
+    if(solved[id]) card.classList.add('solved'); else card.classList.remove('solved');
+    var mb=card.querySelector('.mark-btn');
+    if(mb) mb.textContent=solved[id]?'\u2713 Marked as Solved':'Mark as Solved';
+  }
+  updateStats();
+};
+
+window.setFilter=function(f,el){
+  currentFilter=f;
+  var btns=document.querySelectorAll('.filter-btn');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  el.classList.add('active');
+  renderAll();
+};
+
+window.filterCards=function(){ renderAll(); };
+
+// ═══ INIT ═══
+renderAll();
+
+})(); // end IIFE
+</script>
+</body>
+</html>
